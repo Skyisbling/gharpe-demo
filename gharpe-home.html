@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GharPe — Home</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #0D7C5F;
+    --primary-dark: #0A6B50;
+    --primary-light: #E8F5F0;
+    --primary-subtle: #F0FAF6;
+    --accent-warm: #F59E0B;
+    --accent-warm-bg: #FEF3C7;
+    --emergency-red: #DC2626;
+    --emergency-red-bg: #FEF2F2;
+    --emergency-red-border: #FECACA;
+    --text-primary: #1A1A2E;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --bg-page: #F7F7F5;
+    --bg-card: #FFFFFF;
+    --border-light: #E5E7EB;
+    --border-subtle: #F0F0EE;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --toggle-bg: #D1D5DB;
+    --toggle-knob: #FFFFFF;
+    --service-icon-bg-electrician: #FEF3C7;
+    --service-icon-bg-plumbing: #DBEAFE;
+    --service-icon-bg-carpentry: #FDE68A;
+    --service-icon-bg-painting: #FCE7F3;
+    --service-icon-bg-cleaning: #D1FAE5;
+    --service-icon-bg-gardening: #DCFCE7;
+    --service-icon-bg-driver: #E0E7FF;
+    --service-icon-bg-caregiving: #FDE8E8;
+    --worker-avatar-bg-1: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    --worker-avatar-bg-2: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+    --worker-avatar-bg-3: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    --profile-avatar-bg: linear-gradient(135deg, #E8D5F5, #D5E8F5);
+    --profile-avatar-text: #7C3AED;
+    --tag-verified-bg: var(--primary-light);
+    --tag-verified-text: var(--primary);
+    --tag-rating-bg: var(--accent-warm-bg);
+    --tag-rating-text: #B45309;
+    --tag-distance-bg: #F3F4F6;
+    --tag-distance-text: var(--text-secondary);
+    --how-step-bg: var(--primary);
+    --how-step-text: #FFFFFF;
+    --how-step-line: var(--primary-light);
+    --settings-section-bg: var(--bg-card);
+    --settings-item-bg: var(--bg-card);
+    --settings-item-hover: #F9FAFB;
+    --settings-chevron: var(--text-tertiary);
+    --toggle-active-bg: var(--primary);
+  }
+
+  [data-theme="dark"] {
+    --primary: #34D399;
+    --primary-dark: #6EE7B7;
+    --primary-light: rgba(52,211,153,0.15);
+    --primary-subtle: rgba(52,211,153,0.08);
+    --accent-warm: #FBBF24;
+    --accent-warm-bg: rgba(251,191,36,0.15);
+    --emergency-red: #F87171;
+    --emergency-red-bg: rgba(248,113,113,0.12);
+    --emergency-red-border: rgba(248,113,113,0.25);
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-tertiary: #64748B;
+    --bg-page: #0F172A;
+    --bg-card: #1E293B;
+    --border-light: #334155;
+    --border-subtle: #1E293B;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+    --toggle-bg: #475569;
+    --toggle-knob: #F1F5F9;
+    --service-icon-bg-electrician: rgba(251,191,36,0.15);
+    --service-icon-bg-plumbing: rgba(96,165,250,0.15);
+    --service-icon-bg-carpentry: rgba(251,191,36,0.2);
+    --service-icon-bg-painting: rgba(244,114,182,0.15);
+    --service-icon-bg-cleaning: rgba(52,211,153,0.15);
+    --service-icon-bg-gardening: rgba(74,222,128,0.15);
+    --service-icon-bg-driver: rgba(129,140,248,0.15);
+    --service-icon-bg-caregiving: rgba(251,113,133,0.15);
+    --worker-avatar-bg-1: linear-gradient(135deg, rgba(52,211,153,0.2), rgba(167,243,208,0.15));
+    --worker-avatar-bg-2: linear-gradient(135deg, rgba(96,165,250,0.2), rgba(191,219,254,0.15));
+    --worker-avatar-bg-3: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(253,230,138,0.15));
+    --profile-avatar-bg: linear-gradient(135deg, rgba(167,139,250,0.25), rgba(196,181,253,0.2));
+    --profile-avatar-text: #A78BFA;
+    --tag-verified-bg: rgba(52,211,153,0.15);
+    --tag-verified-text: #34D399;
+    --tag-rating-bg: rgba(251,191,36,0.15);
+    --tag-rating-text: #FBBF24;
+    --tag-distance-bg: rgba(148,163,184,0.12);
+    --tag-distance-text: #94A3B8;
+    --how-step-bg: #34D399;
+    --how-step-text: #0F172A;
+    --how-step-line: rgba(52,211,153,0.2);
+    --settings-section-bg: #1E293B;
+    --settings-item-bg: #1E293B;
+    --settings-item-hover: #334155;
+    --settings-chevron: #64748B;
+    --toggle-active-bg: #34D399;
+  }
+
+  [data-theme="dark"] body {
+    background: #020617;
+  }
+
+  [data-theme="dark"] .phone-frame {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  [data-theme="dark"] .service-icon.electrician { background: var(--service-icon-bg-electrician); color: #FBBF24; }
+  [data-theme="dark"] .service-icon.plumbing { background: var(--service-icon-bg-plumbing); color: #60A5FA; }
+  [data-theme="dark"] .service-icon.carpentry { background: var(--service-icon-bg-carpentry); color: #FBBF24; }
+  [data-theme="dark"] .service-icon.painting { background: var(--service-icon-bg-painting); color: #F472B6; }
+  [data-theme="dark"] .service-icon.cleaning { background: var(--service-icon-bg-cleaning); color: #34D399; }
+  [data-theme="dark"] .service-icon.gardening { background: var(--service-icon-bg-gardening); color: #4ADE80; }
+  [data-theme="dark"] .service-icon.driver { background: var(--service-icon-bg-driver); color: #818CF8; }
+  [data-theme="dark"] .service-icon.caregiving { background: var(--service-icon-bg-caregiving); color: #FB7185; }
+
+  [data-theme="dark"] .worker-card-avatar.green { background: var(--worker-avatar-bg-1); color: #34D399; }
+  [data-theme="dark"] .worker-card-avatar.blue { background: var(--worker-avatar-bg-2); color: #60A5FA; }
+  [data-theme="dark"] .worker-card-avatar.amber { background: var(--worker-avatar-bg-3); color: #FBBF24; }
+
+  [data-theme="dark"] .avatar { background: var(--profile-avatar-bg); color: var(--profile-avatar-text); }
+  [data-theme="dark"] .worker-avatar { background: var(--worker-avatar-bg-1); color: #34D399; }
+  [data-theme="dark"] .upcoming-service-icon { background: var(--service-icon-bg-plumbing); color: #60A5FA; }
+  [data-theme="dark"] .why-icon.green { background: rgba(52,211,153,0.15); color: #34D399; }
+  [data-theme="dark"] .why-icon.amber { background: rgba(251,191,36,0.15); color: #FBBF24; }
+  [data-theme="dark"] .why-icon.blue { background: rgba(96,165,250,0.15); color: #60A5FA; }
+  [data-theme="dark"] .why-icon.rose { background: rgba(244,114,182,0.15); color: #F472B6; }
+
+  [data-theme="dark"] .search-hint svg { color: var(--text-tertiary); }
+  [data-theme="dark"] .notification-badge { border-color: var(--bg-card); }
+
+  [data-theme="dark"] .upcoming-status { background: rgba(52,211,153,0.12); color: #34D399; }
+  [data-theme="dark"] .status-dot { background: #34D399; }
+
+  [data-theme="dark"] .emergency-card { border-color: rgba(248,113,113,0.25); }
+  [data-theme="dark"] .emergency-icon-wrap { background: rgba(248,113,113,0.12); }
+  [data-theme="dark"] .emergency-icon-wrap svg { color: #F87171; }
+  [data-theme="dark"] .emergency-cta { background: var(--emergency-red); color: #FFFFFF; }
+  [data-theme="dark"] .emergency-cta:active { background: #EF4444; }
+
+  [data-theme="dark"] .coop-footer p { color: var(--text-tertiary); }
+  [data-theme="dark"] .coop-footer strong { color: var(--primary); }
+
+  [data-theme="dark"] .step-number { background: var(--primary); color: #0F172A; }
+  [data-theme="dark"] .how-step:not(:last-child)::after { background: var(--how-step-line); }
+
+  [data-theme="dark"] .worker-card-cta { border-color: var(--primary); color: var(--primary); }
+  [data-theme="dark"] .worker-card-cta:active { background: var(--primary-light); }
+
+  [data-theme="dark"] .see-all { color: var(--primary); }
+
+  [data-theme="dark"] .upcoming-view { color: var(--primary); }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #E8E8E6;
+    margin: 0;
+    padding: 20px 0;
+    min-height: 100vh;
+  }
+
+  .phone-wrapper {
+    width: 390px;
+    height: 844px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-page);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .status-bar {
+    height: 50px;
+    background: var(--bg-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 28px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .status-bar .time { font-size: 15px; font-weight: 600; }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+  .status-bar .icons svg { width: 16px; height: 16px; }
+
+  .scrollable-content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding-bottom: 90px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide scrollbar */
+  .scrollable-content::-webkit-scrollbar { display: none; }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: var(--bg-card);
+    padding: 0 20px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon svg { width: 18px; height: 18px; }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .header-btn:active { background: var(--border-subtle); }
+
+  .header-btn svg { width: 22px; height: 22px; color: var(--text-primary); }
+
+  .notification-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--emergency-red);
+    border-radius: 50%;
+    border: 2px solid var(--bg-card);
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8D5F5, #D5E8F5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #7C3AED;
+  }
+
+  /* Location */
+  .location-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0 14px;
+    cursor: pointer;
+  }
+
+  .location-bar:active { opacity: 0.7; }
+
+  .location-bar svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .location-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .location-text span { color: var(--text-primary); font-weight: 600; }
+
+  .location-chevron {
+    width: 14px;
+    height: 14px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    padding: 28px 20px 24px;
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-page) 100%);
+  }
+
+  .hero-greeting {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .hero-subtitle strong {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Search */
+  .search-container {
+    position: relative;
+  }
+
+  .search-box {
+    width: 100%;
+    height: 52px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-box:active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13,124,95,0.08);
+  }
+
+  .search-box svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+
+  .search-placeholder {
+    font-size: 15px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+  }
+
+  .search-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+
+  .search-hint svg {
+    width: 14px;
+    height: 14px;
+    color: var(--text-tertiary);
+  }
+
+  .search-hint span {
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    font-style: italic;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+  }
+
+  .see-all {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 4px 0;
+  }
+
+  .see-all:active { opacity: 0.6; }
+  .see-all svg { width: 14px; height: 14px; }
+
+  /* ===== POPULAR SERVICES ===== */
+  .popular-services {
+    padding: 24px 0 20px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 4px 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .service-item:active {
+    transform: scale(0.96);
+    box-shadow: var(--shadow-md);
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-icon svg { width: 24px; height: 24px; }
+
+  .service-icon.electrician { background: #FEF3C7; color: #D97706; }
+  .service-icon.plumbing { background: #DBEAFE; color: #2563EB; }
+  .service-icon.carpentry { background: #FDE68A; color: #B45309; }
+  .service-icon.painting { background: #FCE7F3; color: #DB2777; }
+  .service-icon.cleaning { background: #D1FAE5; color: #059669; }
+  .service-icon.gardening { background: #DCFCE7; color: #16A34A; }
+  .service-icon.driver { background: #E0E7FF; color: #4F46E5; }
+  .service-icon.caregiving { background: #FDE8E8; color: #E11D48; }
+
+  .service-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* ===== EMERGENCY ===== */
+  .emergency-section {
+    padding: 4px 20px 24px;
+  }
+
+  .emergency-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--emergency-red-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+
+  .emergency-card:active { transform: scale(0.985); }
+
+  .emergency-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--emergency-red-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .emergency-icon-wrap svg { width: 24px; height: 24px; color: var(--emergency-red); }
+
+  .emergency-content { flex: 1; }
+
+  .emergency-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .emergency-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .emergency-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--emergency-red);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .emergency-cta:active { background: #B91C1C; }
+  .emergency-cta svg { width: 15px; height: 15px; }
+
+  /* ===== UPCOMING BOOKING ===== */
+  .upcoming-section {
+    padding: 0 20px 24px;
+  }
+
+  .upcoming-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .upcoming-card:active {
+    transform: scale(0.985);
+    box-shadow: var(--shadow-md);
+  }
+
+  .upcoming-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .upcoming-service-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .upcoming-service-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #DBEAFE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563EB;
+  }
+
+  .upcoming-service-icon svg { width: 20px; height: 20px; }
+
+  .upcoming-service-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .upcoming-service-datetime {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .upcoming-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .upcoming-worker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .worker-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .worker-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #059669;
+  }
+
+  .worker-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .worker-rating {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .worker-rating svg { width: 12px; height: 12px; color: var(--accent-warm); }
+
+  .upcoming-view {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .upcoming-view svg { width: 14px; height: 14px; }
+
+  /* ===== RECOMMENDED WORKERS ===== */
+  .recommended-section {
+    padding: 4px 0 24px;
+  }
+
+  .workers-scroll {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .workers-scroll::-webkit-scrollbar { display: none; }
+
+  .worker-card {
+    min-width: 240px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  .worker-card:active {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-md);
+  }
+
+  .worker-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .worker-card-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .worker-card-avatar.green { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); color: #059669; }
+  .worker-card-avatar.blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #2563EB; }
+  .worker-card-avatar.amber { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #D97706; }
+
+  .worker-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .worker-card-skill {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .worker-card-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .tag.verified {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .tag.rating {
+    background: var(--accent-warm-bg);
+    color: #B45309;
+  }
+
+  .tag.distance {
+    background: #F3F4F6;
+    color: var(--text-secondary);
+  }
+
+  .tag svg { width: 11px; height: 11px; }
+
+  .worker-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .worker-price {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .worker-price strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .worker-card-cta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    background: none;
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .worker-card-cta:active {
+    background: var(--primary-light);
+  }
+
+  .worker-card-cta svg { width: 13px; height: 13px; }
+
+  /* ===== WHY GHARPE ===== */
+  .why-section {
+    padding: 8px 20px 28px;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .why-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .why-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .why-icon svg { width: 18px; height: 18px; }
+
+  .why-icon.green { background: var(--primary-light); color: var(--primary); }
+  .why-icon.amber { background: var(--accent-warm-bg); color: #D97706; }
+  .why-icon.blue { background: #DBEAFE; color: #2563EB; }
+  .why-icon.rose { background: #FCE7F3; color: #DB2777; }
+
+  .why-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+
+  .why-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section {
+    padding: 4px 20px 32px;
+  }
+
+  .how-steps {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  .how-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .how-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: calc(50% + 24px);
+    width: calc(100% - 48px);
+    height: 2px;
+    background: var(--primary-light);
+    z-index: 1;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    padding: 0 4px;
+  }
+
+  /* ===== SETTINGS VIEW ===== */
+  .view-settings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-page);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .settings-section {
+    margin-bottom: 20px;
+  }
+
+  .settings-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  .settings-card {
+    background: var(--settings-item-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+  }
+
+  .settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .settings-item:not(:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .settings-item:active {
+    background: var(--settings-item-hover);
+  }
+
+  .settings-item-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .settings-item-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .settings-item-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .settings-item-sublabel {
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    margin-top: 1px;
+  }
+
+  .settings-chevron-icon {
+    color: var(--settings-chevron);
+    flex-shrink: 0;
+  }
+
+  /* Toggle Switch */
+  .toggle-switch {
+    width: 50px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--toggle-bg);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch.active {
+    background: var(--toggle-active-bg);
+  }
+
+  .toggle-knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--toggle-knob);
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .toggle-switch.active .toggle-knob {
+    transform: translateX(22px);
+  }
+
+  /* ===== BOTTOM NAVIGATION ===== */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 84px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px 12px;
+    min-width: 60px;
+  }
+
+  .nav-item svg { width: 24px; height: 24px; color: var(--text-tertiary); transition: color 0.15s; }
+  .nav-item span { font-size: 11px; font-weight: 500; color: var(--text-tertiary); transition: color 0.15s; }
+
+  .nav-item.active svg { color: var(--primary); }
+  .nav-item.active span { color: var(--primary); font-weight: 600; }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    height: 8px;
+    background: var(--bg-page);
+  }
+
+  /* ===== COOPERATIVE FOOTER ===== */
+  .coop-footer {
+    text-align: center;
+    padding: 8px 20px 24px;
+  }
+
+  .coop-footer p {
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+  }
+
+  .coop-footer strong {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Smooth scroll */
+  .scrollable-content {
+    scroll-behavior: smooth;
+  }
+
+  /* Subtle animation for cards */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeUp 0.35s ease-out forwards;
+  }
+
+  /* Interactive state indicators */
+  .pulse-dot {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="icons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9l4-4 4 4"/><path d="M5 5v14"/><path d="M9 5h3a4 4 0 010 8h-3"/><path d="M14 9h3a4 4 0 010 8h-3"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="3" y="8" width="13" height="8" rx="1" fill="currentColor"/><path d="M21 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12L12 4l9 8"/>
+            <path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/>
+          </svg>
+        </div>
+        <span class="logo-text">GharPe</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 01-3.46 0"/>
+          </svg>
+          <div class="notification-badge"></div>
+        </button>
+        <div class="avatar">P</div>
+      </div>
+    </div>
+    <div class="location-bar" onclick="alert('Location selector would open here')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <div class="location-text">
+        <span>New Town, Kolkata</span>
+      </div>
+      <svg class="location-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Scrollable Content -->
+  <div class="scrollable-content">
+
+    <!-- Hero Section -->
+    <div class="hero animate-in">
+      <div class="hero-greeting">Welcome back, Priya 👋</div>
+      <h1 class="hero-title">Need something fixed?</h1>
+      <p class="hero-subtitle">Get trusted help, <strong>GharPe</strong>.</p>
+
+      <div class="search-container" onclick="alert('Search interface would open — supports natural language like \'My kitchen tap is leaking\'')">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="search-placeholder">What do you need help with?</span>
+        </div>
+        <div class="search-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Try: "My kitchen tap is leaking"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Services -->
+    <div class="popular-services">
+      <div class="section-header">
+        <h2 class="section-title">Popular services</h2>
+        <button class="see-all">
+          See all
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="services-grid">
+        <!-- Electrician -->
+        <div class="service-item" onclick="alert('Electrician services listing')">
+          <div class="service-icon electrician">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <span class="service-label">Electrician</span>
+        </div>
+
+        <!-- Plumbing -->
+        <div class="service-item" onclick="alert('Plumbing services listing')">
+          <div class="service-icon plumbing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3v6a3 3 0 003 3h1a3 3 0 003-3V3"/>
+              <path d="M9 15v3a3 3 0 006 0v-3"/>
+              <line x1="12" y1="12" x2="12" y2="15"/>
+              <line x1="6" y1="18" x2="18" y2="18"/>
+              <line x1="9" y1="18" x2="9" y2="21"/>
+              <line x1="15" y1="18" x2="15" y2="21"/>
+            </svg>
+          </div>
+          <span class="service-label">Plumbing</span>
+        </div>
+
+        <!-- Carpentry -->
+        <div class="service-item" onclick="alert('Carpentry services listing')">
+          <div class="service-icon carpentry">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <span class="service-label">Carpentry</span>
+        </div>
+
+        <!-- Painting -->
+        <div class="service-item" onclick="alert('Painting services listing')">
+          <div class="service-icon painting">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.5 0 3-.3 4.3-.9"/>
+              <circle cx="7.5" cy="11.5" r="1.5" fill="currentColor"/>
+              <circle cx="10.5" cy="7.5" r="1.5" fill="currentColor"/>
+              <circle cx="15" cy="7.5" r="1.5" fill="currentColor"/>
+              <circle cx="17" cy="11" r="1.5" fill="currentColor"/>
+              <path d="M18 22l4-4-4-4"/>
+            </svg>
+          </div>
+          <span class="service-label">Painting</span>
+        </div>
+
+        <!-- Cleaning -->
+        <div class="service-item" onclick="alert('Cleaning services listing')">
+          <div class="service-icon cleaning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6l3 12h12l3-12"/>
+              <path d="M12 3v3"/>
+              <path d="M8 9h8"/>
+              <circle cx="12" cy="15" r="2"/>
+            </svg>
+          </div>
+          <span class="service-label">Cleaning</span>
+        </div>
+
+        <!-- Gardening -->
+        <div class="service-item" onclick="alert('Gardening services listing')">
+          <div class="service-icon gardening">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10"/>
+              <path d="M10 20c5.5-2.5 8-6.5 8-12-1.5 0-3 .5-4 1.5-1-1-2.5-1.5-4-1.5S6.5 6.5 6 7.5c-.5-1-1-1.5-2-1.5 0 5.5 2.5 9.5 8 12"/>
+              <path d="M12 4l-2 4"/>
+              <path d="M12 4l2 4"/>
+            </svg>
+          </div>
+          <span class="service-label">Gardening</span>
+        </div>
+
+        <!-- Driver -->
+        <div class="service-item" onclick="alert('Driver services listing')">
+          <div class="service-icon driver">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 17h2a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              <path d="M14 17h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+              <circle cx="7.5" cy="17" r="2.5"/>
+              <circle cx="16.5" cy="17" r="2.5"/>
+            </svg>
+          </div>
+          <span class="service-label">Driver</span>
+        </div>
+
+        <!-- Caregiving -->
+        <div class="service-item" onclick="alert('Caregiving services listing')">
+          <div class="service-icon caregiving">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+              <path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <span class="service-label">Caregiving</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emergency Section -->
+    <div class="emergency-section">
+      <div class="emergency-card" onclick="alert('Emergency booking flow — connecting you with available verified professionals nearby')">
+        <div class="emergency-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div class="emergency-content">
+          <div class="emergency-title">
+            Need help right now?
+          </div>
+          <p class="emergency-desc">Find an available verified professional near you for urgent services.</p>
+          <button class="emergency-cta">
+            Get help now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Booking -->
+    <div class="upcoming-section">
+      <div class="section-header" style="padding:0;margin-bottom:14px;">
+        <h2 class="section-title">Your upcoming service</h2>
+      </div>
+      <div class="upcoming-card" onclick="alert('Booking details for plumbing service tomorrow')">
+        <div class="upcoming-top">
+          <div class="upcoming-service-info">
+            <div class="upcoming-service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3v6a3 3 0 003 3h1a3 3 0 003-3V3"/>
+                <path d="M9 15v3a3 3 0 006 0v-3"/>
+                <line x1="12" y1="12" x2="12" y2="15"/>
+                <line x1="6" y1="18" x2="18" y2="18"/>
+                <line x1="9" y1="18" x2="9" y2="21"/>
+                <line x1="15" y1="18" x2="15" y2="21"/>
+              </svg>
+            </div>
+            <div>
+              <div class="upcoming-service-name">Plumbing</div>
+              <div class="upcoming-service-datetime">Tomorrow • 10:30 AM</div>
+            </div>
+          </div>
+          <div class="upcoming-status">
+            <span class="status-dot pulse-dot"></span>
+            Confirmed
+          </div>
+        </div>
+        <div class="upcoming-worker">
+          <div class="worker-info">
+            <div class="worker-avatar">RK</div>
+            <div>
+              <div class="worker-name">Ramesh Kumar</div>
+              <div class="worker-rating">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                4.8
+              </div>
+            </div>
+          </div>
+          <div class="upcoming-view">
+            View
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended Workers -->
+    <div class="recommended-section">
+      <div class="section-header">
+        <h2 class="section-title">Recommended near you</h2>
+        <button class="see-all">
+          See all
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="workers-scroll">
+        <!-- Worker 1 -->
+        <div class="worker-card" onclick="alert('Worker profile: Suresh Menon')">
+          <div class="worker-card-top">
+            <div class="worker-card-avatar green">SM</div>
+            <div>
+              <div class="worker-card-name">Suresh Menon</div>
+              <div class="worker-card-skill">Electrician • 10 yrs exp</div>
+            </div>
+          </div>
+          <div class="worker-card-tags">
+            <span class="tag verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <span class="tag rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.9
+            </span>
+            <span class="tag distance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              1.2 km
+            </span>
+          </div>
+          <div class="worker-card-bottom">
+            <div class="worker-price">Starting from <strong>₹400</strong></div>
+            <button class="worker-card-cta">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Worker 2 -->
+        <div class="worker-card" onclick="alert('Worker profile: Anita Sharma')">
+          <div class="worker-card-top">
+            <div class="worker-card-avatar blue">AS</div>
+            <div>
+              <div class="worker-card-name">Anita Sharma</div>
+              <div class="worker-card-skill">Cleaning • 6 yrs exp</div>
+            </div>
+          </div>
+          <div class="worker-card-tags">
+            <span class="tag verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <span class="tag rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.7
+            </span>
+            <span class="tag distance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              0.8 km
+            </span>
+          </div>
+          <div class="worker-card-bottom">
+            <div class="worker-price">Starting from <strong>₹300</strong></div>
+            <button class="worker-card-cta">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Worker 3 -->
+        <div class="worker-card" onclick="alert('Worker profile: Mohan Das')">
+          <div class="worker-card-top">
+            <div class="worker-card-avatar amber">MD</div>
+            <div>
+              <div class="worker-card-name">Mohan Das</div>
+              <div class="worker-card-skill">Carpentry • 15 yrs exp</div>
+            </div>
+          </div>
+          <div class="worker-card-tags">
+            <span class="tag verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </span>
+            <span class="tag rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.6
+            </span>
+            <span class="tag distance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              2.4 km
+            </span>
+          </div>
+          <div class="worker-card-bottom">
+            <div class="worker-price">Starting from <strong>₹500</strong></div>
+            <button class="worker-card-cta">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why GharPe -->
+    <div class="why-section">
+      <div class="section-header" style="padding:0;margin-bottom:14px;">
+        <h2 class="section-title">Why choose GharPe?</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="why-title">Verified professionals</div>
+          <div class="why-desc">Every worker is verified through our cooperative network.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <div class="why-title">Fair & transparent</div>
+          <div class="why-desc">Transparent pricing and fair worker compensation.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div class="why-title">Trusted local workers</div>
+          <div class="why-desc">Skilled workers serving your own community.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="why-title">Worker welfare</div>
+          <div class="why-desc">Built around worker welfare and cooperative values.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How GharPe Works -->
+    <div class="how-section">
+      <div class="section-header" style="padding:0;margin-bottom:18px;">
+        <h2 class="section-title">How GharPe works</h2>
+      </div>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-number">01</div>
+          <div class="step-title">Choose a service</div>
+          <div class="step-desc">Tell us what you need help with.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-number">02</div>
+          <div class="step-title">Get matched</div>
+          <div class="step-desc">Find verified professionals nearby.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-number">03</div>
+          <div class="step-title">Get it done</div>
+          <div class="step-desc">Book, pay and rate your service.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cooperative Footer -->
+    <div class="coop-footer">
+      <p>Trusted local workers, powered by <strong>cooperatives</strong>.</p>
+      <p style="margin-top:2px;">Har service, GharPe.</p>
+    </div>
+
+  </div>
+
+  <!-- Profile / Settings View (hidden by default) -->
+  <div class="view-settings" id="viewSettings" style="display:none;">
+    <div class="scrollable-content" style="padding-bottom:20px;">
+
+      <!-- Settings Header -->
+      <div style="padding:20px 20px 0;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <div class="avatar" style="width:56px;height:56px;font-size:22px;border-radius:16px;">P</div>
+          <div>
+            <div style="font-size:20px;font-weight:700;color:var(--text-primary);">Priya Banerjee</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">priya.b@email.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Sections -->
+      <div style="padding:0 20px;">
+
+        <!-- Appearance Section -->
+        <div class="settings-section">
+          <div class="settings-section-title">Appearance</div>
+          <div class="settings-card">
+            <div class="settings-item" id="themeToggleItem">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:var(--primary-light);color:var(--primary);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Theme</div>
+                  <div class="settings-item-sublabel" id="themeLabel">Light mode</div>
+                </div>
+              </div>
+              <div class="toggle-switch" id="themeSwitch" onclick="toggleTheme()">
+                <div class="toggle-knob" id="themeKnob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Section -->
+        <div class="settings-section">
+          <div class="settings-section-title">Account</div>
+          <div class="settings-card">
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#DBEAFE;color:#2563EB;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Personal information</div>
+                  <div class="settings-item-sublabel">Name, phone, email</div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#FEF3C7;color:#D97706;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Saved addresses</div>
+                  <div class="settings-item-sublabel">Home, work and others</div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences Section -->
+        <div class="settings-section">
+          <div class="settings-section-title">Preferences</div>
+          <div class="settings-card">
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#FCE7F3;color:#DB2777;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Notifications</div>
+                  <div class="settings-item-sublabel">Push, email, SMS</div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#E0E7FF;color:#4F46E5;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Language</div>
+                  <div class="settings-item-sublabel">English</div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Section -->
+        <div class="settings-section">
+          <div class="settings-section-title">Support</div>
+          <div class="settings-card">
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#D1FAE5;color:#059669;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Help & support</div>
+                  <div class="settings-item-sublabel">FAQs, contact us</div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <div class="settings-item-icon" style="background:#FDE8E8;color:#E11D48;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="settings-item-label">Log out</div>
+                  <div class="settings-item-sublabel"></div>
+                </div>
+              </div>
+              <svg class="settings-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- App Info -->
+        <div style="text-align:center;padding:20px 0 40px;">
+          <div style="font-size:12px;color:var(--text-tertiary);">GharPe v1.0.0</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Har service, GharPe.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="switchView('home')" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-view="bookings" onclick="switchView('bookings')" aria-label="Bookings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>Bookings</span>
+    </button>
+    <button class="nav-item" data-view="help" onclick="switchView('help')" aria-label="Help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+      <span>Help</span>
+    </button>
+    <button class="nav-item" data-view="profile" onclick="switchView('profile')" aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Profile</span>
+    </button>
+  </div>
+</div>
+</div>
+
+<script>
+  // Theme management
+  let currentTheme = localStorage.getItem('gharpe-theme') || 'light';
+
+  function applyTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('gharpe-theme', theme);
+
+    const toggle = document.getElementById('themeSwitch');
+    const label = document.getElementById('themeLabel');
+
+    if (theme === 'dark') {
+      toggle.classList.add('active');
+      label.textContent = 'Dark mode';
+    } else {
+      toggle.classList.remove('active');
+      label.textContent = 'Light mode';
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+  }
+
+  // View navigation
+  function switchView(view) {
+    const homeContent = document.querySelector('.phone-frame > .scrollable-content');
+    const settingsView = document.getElementById('viewSettings');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    // Update nav active state
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('data-view') === view) {
+        item.classList.add('active');
+      }
+    });
+
+    if (view === 'profile') {
+      homeContent.style.display = 'none';
+      settingsView.style.display = 'flex';
+    } else {
+      homeContent.style.display = '';
+      settingsView.style.display = 'none';
+      // Scroll home back to top when switching back
+      if (view === 'home') {
+        homeContent.scrollTop = 0;
+      }
+    }
+  }
+
+  // Initialize theme on load
+  applyTheme(currentTheme);
+</script>
+
+</body>
+</html>
